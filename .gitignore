@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+
+# Uploaded documents and saved applications hold personal financial data.
+/data/

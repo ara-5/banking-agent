@@ -1,0 +1,27 @@
+[project]
+name = "banking-agent"
+version = "0.1.0"
+description = "A LangGraph agent that pre-screens loan applications and leaves the decision to a person."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "httpx>=0.28",
+    "langgraph>=1.0",
+    "langgraph-checkpoint-sqlite>=3.0",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "python-multipart>=0.0.18",
+    "uvicorn>=0.32",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = ["live: needs Ollama and the BankDoc AI service (run with: pytest -m live)"]
