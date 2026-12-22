@@ -44,7 +44,9 @@ uv sync
 uv run uvicorn agent.main:app --port 8001
 ```
 
-Open http://127.0.0.1:8001/docs, or use curl:
+Open http://127.0.0.1:8001/ and choose **Try the sample application** or **Try a tampered bank statement**: the screen shows each step, stops for the reviewer or the loan officer, and keeps an audit trail. The sample documents are in [samples/](samples/), copied from BankDoc AI.
+
+For the API, open http://127.0.0.1:8001/docs, or use curl:
 
 ```
 curl -F applicant_name="Asha Verma" -F amount=300000 -F term_months=24 \

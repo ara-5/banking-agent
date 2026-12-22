@@ -6,11 +6,13 @@ import threading
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from decimal import Decimal
-from typing import Annotated, Any
+from pathlib import Path
+from typing import Annotated, Any, Literal
 from uuid import UUID, uuid4
 
 from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Command
@@ -68,12 +70,23 @@ class Runner:
             status = "failed"
         else:
             status = "done"
+        values = snapshot.values
+        progress = None
+        if active:  # which step runs next, so a screen can show where the agent is
+            progress = {
+                "next": list(snapshot.next),
+                "documents_read": len(values.get("documents", [])),
+                "files": len(values.get("files", [])),
+            }
         return {
             "id": app_id,
             "status": status,
             "waiting_for": waiting_for,
-            "outcome": snapshot.values.get("outcome"),
-            "reviews": snapshot.values.get("reviews", []),
+            "outcome": values.get("outcome"),
+            "reviews": values.get("reviews", []),
+            "application": values.get("application"),
+            "assessment": values.get("assessment"),
+            "progress": progress,
         }
 
 
@@ -93,6 +106,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="Banking agent", version="0.1.0", lifespan=lifespan)
+_PAGE = Path(__file__).parent / "static" / "index.html"
+
+
+@app.get("/", include_in_schema=False)
+def home() -> FileResponse:
+    return FileResponse(_PAGE, media_type="text/html")
 
 
 @app.post("/applications", status_code=202)
@@ -122,7 +141,26 @@ def create_application(
     contents = [file.file.read(settings.max_upload_bytes + 1) for file in files]
     if any(len(content) > settings.max_upload_bytes for content in contents):
         raise HTTPException(413, f"The limit is {settings.max_upload_bytes // 1024**2} MB a file.")
+    return _start(request, background, application, contents)
 
+
+_SAMPLE_STATEMENTS = {"clean": "bank_statement.pdf", "tampered": "bank_statement_tampered.png"}
+
+
+@app.post("/demo/applications", status_code=202)
+def create_sample_application(
+    request: Request, background: BackgroundTasks, statement: Literal["clean", "tampered"]
+) -> dict:
+    """The same application as the README, on the synthetic documents in samples/."""
+    application = Application(applicant_name="Asha Verma", amount=Decimal(300000), term_months=24)
+    names = ["payslip.png", _SAMPLE_STATEMENTS[statement]]
+    contents = [(settings.samples_dir / name).read_bytes() for name in names]
+    return _start(request, background, application, contents)
+
+
+def _start(
+    request: Request, background: BackgroundTasks, application: Application, contents: list[bytes]
+) -> dict:
     app_id = str(uuid4())
     folder = settings.data_dir / "uploads" / app_id
     folder.mkdir(parents=True)

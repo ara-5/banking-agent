@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     intake_url: str = "http://localhost:8000"
     intake_timeout_s: float = 600
     data_dir: Path = Path("data")
+    # Synthetic documents for "Try the sample application" on the home page.
+    samples_dir: Path = Path(__file__).resolve().parent.parent / "samples"
 
     max_files: int = 4
     max_upload_bytes: int = 10 * 1024 * 1024

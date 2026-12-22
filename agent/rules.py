@@ -98,8 +98,8 @@ def assess(application: Application, slip: Payslip, statement: BankStatement) ->
             rule="Loan size",
             passed=application.amount <= max_amount,
             detail=(
-                f"The loan of {application.amount} is {multiple:.1f} times gross monthly pay; "
-                f"the most is {settings.max_salary_multiple.normalize():f} times, {max_amount:.2f}."
+                f"The loan of {application.amount:,.2f} is {multiple:.1f} times gross monthly pay; "
+                f"the most is {settings.max_salary_multiple.normalize():f} times, {max_amount:,.2f}."
             ),
             source=f"{_CBUAE}: at most 20 times salary or total income",
         ),
@@ -115,7 +115,7 @@ def assess(application: Application, slip: Payslip, statement: BankStatement) ->
         PolicyCheck(
             rule="Account balance",
             passed=lowest >= 0,
-            detail=f"The lowest balance in the statement period was {lowest}.",
+            detail=f"The lowest balance in the statement period was {lowest:,.2f}.",
             source="Lender's own check, not a Central Bank rule",
         ),
     ]

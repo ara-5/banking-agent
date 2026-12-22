@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan pre-screening agent</title>
+<style>
+  :root {
+    --ink: #14213d; --muted: #5b6476; --line: #dde2ea; --bg: #f5f7fa; --card: #fff;
+    --accent: #0b6e69; --accent-dark: #08524e;
+    --pass: #1e7a4c; --pass-bg: #e7f4ec; --fail: #b3261e; --fail-bg: #fbeaea;
+    --warn: #8a5a00; --warn-bg: #fff4dc; --person: #4b3fa8; --person-bg: #efedfb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--ink); color: #fff; padding: 18px 32px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  header h1 { font-size: 20px; margin: 0; font-weight: 650; }
+  header p { margin: 0; color: #c9d2e3; font-size: 14px; }
+  main { display: grid; grid-template-columns: 260px 1fr; gap: 24px; padding: 24px 32px 48px; max-width: 1240px; margin: 0 auto; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; padding: 16px; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 18px; }
+
+  /* Step rail */
+  ol.steps { list-style: none; margin: 0; padding: 0; }
+  ol.steps li { position: relative; padding: 0 0 18px 34px; color: var(--muted); }
+  ol.steps li::before { content: ""; position: absolute; left: 10px; top: 22px; bottom: 0; width: 2px; background: var(--line); }
+  ol.steps li:last-child::before { display: none; }
+  ol.steps .dot { position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); background: #fff; font-size: 12px; display: grid; place-items: center; font-weight: 700; }
+  ol.steps .who { display: block; font-size: 12px; }
+  ol.steps li.done { color: var(--ink); }
+  ol.steps li.done .dot { background: var(--accent); border-color: var(--accent); color: #fff; }
+  ol.steps li.now { color: var(--ink); font-weight: 600; }
+  ol.steps li.now .dot { border-color: var(--accent); color: var(--accent); }
+  ol.steps li.now.person .dot { border-color: var(--person); color: var(--person); }
+  ol.steps li.skipped { opacity: .45; }
+  .rail-note { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 6px; padding-top: 14px; }
+
+  /* Controls */
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  input, textarea, select { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #c4cbd6; border-radius: 6px; background: #fff; color: var(--ink); }
+  input:focus, textarea:focus, button:focus-visible { outline: 3px solid #9fd3cf; outline-offset: 1px; }
+  textarea { min-height: 64px; resize: vertical; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .hint { font-size: 12px; color: var(--muted); font-weight: 400; }
+  button { font: inherit; font-weight: 600; border-radius: 6px; padding: 9px 16px; border: 1px solid transparent; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; }
+  button.primary:hover { background: var(--accent-dark); }
+  button.secondary { background: #fff; color: var(--ink); border-color: #c4cbd6; }
+  button.danger { background: #fff; color: var(--fail); border-color: #e3b4b0; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .sample { text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; font-weight: 400; }
+  .sample:hover { border-color: var(--accent); }
+  .sample strong { display: block; font-size: 15px; margin-bottom: 4px; }
+  .sample span { color: var(--muted); font-size: 14px; }
+  .divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 24px 0 16px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* Status and results */
+  .banner { border-radius: 8px; padding: 14px 16px; margin-bottom: 18px; display: flex; gap: 12px; align-items: flex-start; }
+  .banner .icon { font-size: 18px; line-height: 1.2; font-weight: 700; }
+  .banner strong { display: block; font-size: 16px; }
+  .banner.pass { background: var(--pass-bg); color: var(--pass); }
+  .banner.fail { background: var(--fail-bg); color: var(--fail); }
+  .banner.warn { background: var(--warn-bg); color: var(--warn); }
+  .banner.person { background: var(--person-bg); color: var(--person); }
+  .banner p { margin: 2px 0 0; color: var(--ink); }
+  .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 8px; }
+  .figure { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .figure span { display: block; font-size: 12px; color: var(--muted); }
+  .figure strong { font-size: 19px; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); padding: 6px 8px; }
+  td { border-bottom: 1px solid var(--line); padding: 8px; vertical-align: top; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .tag.pass { background: var(--pass-bg); color: var(--pass); }
+  .tag.fail { background: var(--fail-bg); color: var(--fail); }
+  .source { font-size: 12px; color: var(--muted); }
+  ul.problems { margin: 0; padding-left: 20px; }
+  .fields td:first-child { color: var(--muted); width: 40%; }
+  .fields input { padding: 5px 8px; }
+  .changed { background: var(--warn-bg); }
+  .spinner { width: 34px; height: 34px; border: 4px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+  .working { display: flex; gap: 18px; align-items: center; }
+  .error { background: var(--fail-bg); color: var(--fail); border-radius: 6px; padding: 10px 12px; margin-top: 14px; }
+  .trail li { margin-bottom: 6px; }
+  .small { font-size: 13px; color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Loan pre-screening agent</h1>
+  <p>UAE personal loans · reads a payslip and a bank statement · a person makes every decision</p>
+</header>
+<main>
+  <nav class="card" aria-label="Progress">
+    <ol class="steps" id="steps"></ol>
+    <p class="rail-note">Steps marked <strong>person</strong> wait for a reviewer or loan officer. The agent never approves or declines on its own.</p>
+  </nav>
+  <section class="card" id="panel" aria-live="polite"></section>
+</main>
+
+<script>
+"use strict";
+
+// ---------- small helpers: every value goes in as text, never as HTML ----------
+function h(tag, attrs, ...children) {
+  const el = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (value === false || value === null || value === undefined) continue;
+    if (key.startsWith("on")) el.addEventListener(key.slice(2), value);
+    else if (key === "class") el.className = value;
+    else el.setAttribute(key, value === true ? "" : value);
+  }
+  for (const child of children.flat()) {
+    if (child === null || child === undefined || child === false) continue;
+    el.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return el;
+}
+const aed = new Intl.NumberFormat("en-AE", { style: "currency", currency: "AED" });
+const money = (value) => (value === null || value === undefined || value === "" ? "–" : aed.format(Number(value)));
+const percent = (value) => `${(Number(value) * 100).toFixed(1)}%`;
+const panel = document.getElementById("panel");
+// Screens are built from nested lists with optional parts: drop the empty ones.
+function show(...children) {
+  panel.replaceChildren(...children.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false));
+}
+
+// ---------- the step rail ----------
+const STEPS = [
+  { id: "read", name: "Read the documents", who: "agent" },
+  { id: "check", name: "Check them against each other", who: "agent" },
+  { id: "review", name: "Review document problems", who: "person" },
+  { id: "assess", name: "Assess against UAE limits", who: "agent" },
+  { id: "decide", name: "Loan officer decides", who: "person" },
+  { id: "done", name: "Done", who: "" },
+];
+
+function drawSteps(current, { reviewed = false, skipReview = false } = {}) {
+  const order = STEPS.map((step) => step.id);
+  const at = current ? order.indexOf(current) : -1;
+  const list = document.getElementById("steps");
+  list.replaceChildren(...STEPS.map((step, index) => {
+    let state = index < at ? "done" : index === at ? "now" : "";
+    if (step.id === "review" && index < at && !reviewed && skipReview) state = "skipped";
+    if (step.id === "done" && current === "done") state = "done";
+    return h("li", { class: `${state} ${step.who}`.trim(), "aria-current": state === "now" ? "step" : null },
+      h("span", { class: "dot", "aria-hidden": "true" }, state === "done" ? "✓" : String(index + 1)),
+      step.name,
+      step.who && h("span", { class: "who" }, step.who));
+  }));
+}
+
+// ---------- talking to the API ----------
+async function api(path, options = {}) {
+  const response = await fetch(path, options);
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = Array.isArray(body.detail)
+      ? body.detail.map((d) => `${(d.loc || []).slice(1).join(".")}: ${d.msg}`).join("; ")
+      : body.detail || response.statusText;
+    throw new Error(detail);
+  }
+  return body;
+}
+const postJson = (path, data) => api(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+
+let pollTimer = null;
+let startedAt = null;
+
+function openApplication(id) {
+  if (location.hash !== `#${id}`) history.pushState(null, "", `#${id}`);
+  clearTimeout(pollTimer);
+  startedAt = Date.now();
+  poll(id);
+}
+
+async function poll(id) {
+  let application;
+  try {
+    application = await api(`/applications/${encodeURIComponent(id)}`);
+  } catch (error) {
+    showStart(`Could not load that application: ${error.message}`);
+    return;
+  }
+  render(application);
+  if (application.status === "processing") pollTimer = setTimeout(() => poll(id), 1500);
+}
+
+// ---------- screens ----------
+function render(app) {
+  if (app.status === "processing") return showWorking(app);
+  if (app.status === "failed") return showFailed(app);
+  if (app.status === "done") return showDone(app);
+  if (app.waiting_for.kind === "document_review") return showReview(app);
+  return showDecision(app);
+}
+
+function showStart(errorText) {
+  history.replaceState(null, "", location.pathname);
+  drawSteps(null);
+  const error = h("div", { class: "error", role: "alert", hidden: !errorText }, errorText || "");
+  const sample = (statement, title, text) => h("button", {
+    class: "sample", type: "button",
+    onclick: async (event) => {
+      event.currentTarget.disabled = true;
+      try { openApplication((await api(`/demo/applications?statement=${statement}`, { method: "POST" })).id); }
+      catch (e) { error.hidden = false; error.textContent = e.message; event.currentTarget.disabled = false; }
+    },
+  }, h("strong", {}, title), h("span", {}, text));
+
+  const form = h("form", {
+    onsubmit: async (event) => {
+      event.preventDefault();
+      const button = form.querySelector("button[type=submit]");
+      button.disabled = true;
+      const data = new FormData(form);
+      for (const key of ["existing_monthly_debt", "months_to_retirement"]) if (data.get(key) === "") data.delete(key);
+      const files = data.getAll("document").filter((file) => file.size);
+      data.delete("document");
+      for (const file of files) data.append("files", file);
+      try { openApplication((await api("/applications", { method: "POST", body: data })).id); }
+      catch (e) { error.hidden = false; error.textContent = e.message; button.disabled = false; }
+    },
+  },
+    h("div", { class: "grid" },
+      field("Applicant name", h("input", { name: "applicant_name", required: true, autocomplete: "off" })),
+      field("Loan amount (AED)", h("input", { name: "amount", type: "number", min: "1", step: "0.01", required: true })),
+      field("Term (months)", h("input", { name: "term_months", type: "number", min: "1", max: "480", required: true })),
+      field("Existing monthly debt (AED)", h("input", { name: "existing_monthly_debt", type: "number", min: "0", step: "0.01" }), "Other loans and cards, as declared"),
+      field("Months to retirement", h("input", { name: "months_to_retirement", type: "number", min: "0" }), "Optional"),
+    ),
+    h("div", { class: "grid", style: "margin-top:14px" },
+      field("Payslip", h("input", { name: "document", type: "file", accept: ".pdf,.png,.jpg,.jpeg", required: true })),
+      field("Bank statement", h("input", { name: "document", type: "file", accept: ".pdf,.png,.jpg,.jpeg", required: true })),
+    ),
+    h("div", { class: "actions" }, h("button", { class: "primary", type: "submit" }, "Start pre-screening")),
+  );
+
+  show(
+    h("h2", {}, "Start an application"),
+    h("p", { class: "lead" }, "The agent reads the documents, checks them against each other and against the UAE Central Bank's limits, and then stops for a loan officer. Documents never leave this machine."),
+    h("div", { class: "samples" },
+      sample("clean", "Try the sample application", "Asha Verma asks for AED 300,000 over 24 months. Payslip and bank statement agree."),
+      sample("tampered", "Try a tampered bank statement", "Same applicant, but the closing balance on the statement has been altered."),
+    ),
+    h("div", { class: "divider" }, "or upload your own"),
+    form,
+    error,
+  );
+}
+
+function field(text, input, hint) {
+  return h("div", {}, h("label", {}, text, hint && h("span", { class: "hint" }, ` · ${hint}`), input));
+}
+
+const NEXT_TO_STEP = { read_document: "read", check_documents: "check", review_documents: "check", assess_application: "assess", summarise: "assess", officer_decision: "assess" };
+
+function showWorking(app) {
+  const progress = app.progress || { next: [], documents_read: 0, files: 0 };
+  const step = NEXT_TO_STEP[progress.next[0]] || (app.reviews.length ? "check" : "read");
+  drawSteps(step, { reviewed: app.reviews.length > 0 });
+  const seconds = Math.round((Date.now() - startedAt) / 1000);
+  const what = step === "read"
+    ? `Reading the documents: ${progress.documents_read} of ${progress.files || 2} done`
+    : step === "check" ? "Checking the documents against each other" : "Applying the UAE limits";
+  show(
+    h("div", { class: "working" },
+      h("div", { class: "spinner", role: "img", "aria-label": "Working" }),
+      h("div", {},
+        h("h2", {}, what),
+        h("p", { class: "lead", style: "margin:0" }, `${seconds}s so far. Each document is read on this machine by OCR and a small local model, which takes up to a minute.`))),
+    applicantLine(app),
+  );
+}
+
+function applicantLine(app) {
+  const a = app.application;
+  if (!a) return null;
+  return h("p", { class: "small", style: "margin-top:18px" },
+    `${a.applicant_name} · ${money(a.amount)} over ${a.term_months} months` +
+    (Number(a.existing_monthly_debt) ? ` · existing debt ${money(a.existing_monthly_debt)} a month` : "") +
+    (a.months_to_retirement !== null && a.months_to_retirement !== undefined ? ` · retires in ${a.months_to_retirement} months` : ""));
+}
+
+const PAYSLIP_FIELDS = { employer_name: "Employer", employee_name: "Employee", pay_date: "Pay date", gross_pay: "Gross pay", total_deductions: "Total deductions", net_pay: "Net pay" };
+const STATEMENT_FIELDS = { bank_name: "Bank", account_holder: "Account holder", account_number: "Account number", period_start: "Period start", period_end: "Period end", opening_balance: "Opening balance", closing_balance: "Closing balance" };
+
+function showReview(app) {
+  drawSteps("review");
+  const w = app.waiting_for;
+  const inputs = [];
+  const fieldTable = (kind, labels, values) => {
+    if (!values) return h("p", { class: "small" }, "Not readable.");
+    return h("table", { class: "fields" }, h("tbody", {}, Object.entries(labels).map(([key, label]) => {
+      const original = values[key] === null || values[key] === undefined ? "" : String(values[key]);
+      const input = h("input", { value: original, "aria-label": `${label} (${kind.replace("_", " ")})` });
+      input.addEventListener("input", () => input.classList.toggle("changed", input.value !== original));
+      inputs.push({ kind, key, original, input });
+      return h("tr", {}, h("td", {}, label), h("td", {}, input));
+    })));
+  };
+  const transactions = w.bank_statement && w.bank_statement.transactions.length
+    ? h("table", {},
+        h("thead", {}, h("tr", {}, ["Date", "Description", "Debit", "Credit", "Balance"].map((t) => h("th", {}, t)))),
+        h("tbody", {}, w.bank_statement.transactions.map((t) => h("tr", {},
+          h("td", {}, t.date), h("td", {}, t.description),
+          h("td", { class: "num" }, t.debit ? money(t.debit) : ""), h("td", { class: "num" }, t.credit ? money(t.credit) : ""),
+          h("td", { class: "num" }, money(t.balance))))))
+    : null;
+
+  const reviewer = h("input", { required: true, autocomplete: "name" });
+  const reason = h("textarea", { required: true });
+  const error = h("div", { class: "error", role: "alert", hidden: true });
+  const send = async (action) => {
+    error.hidden = true;
+    if (!reviewer.value.trim() || !reason.value.trim()) { error.hidden = false; error.textContent = "Give your name and a reason, so the decision is on record."; return; }
+    const body = { reviewer: reviewer.value.trim(), action, reason: reason.value.trim() };
+    if (action === "correct") {
+      const corrections = { payslip: {}, bank_statement: {} };
+      for (const item of inputs) if (item.input.value !== item.original) corrections[item.kind][item.key] = item.input.value.trim();
+      if (!Object.keys(corrections.payslip).length && !Object.keys(corrections.bank_statement).length) {
+        error.hidden = false; error.textContent = "Change at least one value first. Changed values are highlighted."; return;
+      }
+      body.corrections = corrections;
+    }
+    try { await postJson(`/applications/${app.id}/document-review`, body); openApplication(app.id); }
+    catch (e) { error.hidden = false; error.textContent = e.message; }
+  };
+
+  show(
+    h("div", { class: "banner person" }, h("span", { class: "icon", "aria-hidden": "true" }, "!"),
+      h("div", {}, h("strong", {}, "A person needs to look at the documents"),
+        h("p", {}, "The agent found problems it will not decide on by itself. Correct a misread value, accept the problem, or decline."))),
+    applicantLine(app),
+    h("h3", {}, "Problems found"),
+    h("ul", { class: "problems" }, w.problems.map((p) => h("li", {}, p))),
+    h("div", { class: "grid", style: "align-items:start" },
+      h("div", {}, h("h3", {}, "Payslip, as read"), fieldTable("payslip", PAYSLIP_FIELDS, w.payslip)),
+      h("div", {}, h("h3", {}, "Bank statement, as read"), fieldTable("bank_statement", STATEMENT_FIELDS, w.bank_statement))),
+    transactions && h("h3", {}, "Transactions"),
+    transactions,
+    h("h3", {}, "Your review"),
+    h("div", { class: "grid" }, field("Reviewer", reviewer), field("Reason", reason)),
+    h("div", { class: "actions" },
+      h("button", { class: "primary", type: "button", onclick: () => send("correct") }, "Save corrections and check again"),
+      h("button", { class: "secondary", type: "button", disabled: !w.can_accept, onclick: () => send("accept"), title: w.can_accept ? null : "A document is missing, so there is nothing to accept" }, "Accept as it is"),
+      h("button", { class: "danger", type: "button", onclick: () => send("decline") }, "Decline the application")),
+    error,
+  );
+}
+
+function assessmentView(assessment, application) {
+  const checks = assessment.checks || [];
+  const ratioCheck = checks.find((c) => c.rule === "Debt burden");
+  return [
+    h("div", { class: "figures" },
+      h("div", { class: "figure" }, h("span", {}, "Monthly payment"), h("strong", {}, money(assessment.monthly_payment))),
+      h("div", { class: "figure" }, h("span", {}, "Debt burden"), h("strong", {}, percent(assessment.debt_ratio))),
+      h("div", { class: "figure" }, h("span", {}, "Lowest balance"), h("strong", {}, money(assessment.lowest_balance))),
+      application && h("div", { class: "figure" }, h("span", {}, "Loan"), h("strong", {}, money(application.amount)))),
+    h("h3", {}, "UAE limits and the lender's checks"),
+    h("table", {},
+      h("thead", {}, h("tr", {}, h("th", {}, "Check"), h("th", {}, "Result"), h("th", {}, "Details and source"))),
+      h("tbody", {}, checks.map((c) => h("tr", {},
+        h("td", {}, h("strong", {}, c.rule)),
+        h("td", {}, h("span", { class: `tag ${c.passed ? "pass" : "fail"}` }, c.passed ? "✓ Passes" : "✗ Fails")),
+        h("td", {}, c.detail, h("div", { class: "source" }, c.source)))))),
+    !ratioCheck && h("p", { class: "small" }, assessment.reasons.join(" ")),
+  ];
+}
+
+function showDecision(app) {
+  drawSteps("decide", { reviewed: app.reviews.length > 0, skipReview: true });
+  const w = app.waiting_for;
+  const within = w.assessment.within_policy;
+  const failed = (w.assessment.checks || []).filter((c) => !c.passed).map((c) => c.rule);
+  const officer = h("input", { required: true, autocomplete: "name" });
+  const reason = h("textarea", { required: true });
+  const error = h("div", { class: "error", role: "alert", hidden: true });
+  const decide = async (decision) => {
+    error.hidden = true;
+    if (!officer.value.trim() || !reason.value.trim()) { error.hidden = false; error.textContent = "Give your name and a reason, so the decision is on record."; return; }
+    try { await postJson(`/applications/${app.id}/decision`, { officer: officer.value.trim(), decision, reason: reason.value.trim() }); openApplication(app.id); }
+    catch (e) { error.hidden = false; error.textContent = e.message; }
+  };
+  show(
+    h("div", { class: `banner ${within ? "pass" : "fail"}` },
+      h("span", { class: "icon", "aria-hidden": "true" }, within ? "✓" : "✗"),
+      h("div", {}, h("strong", {}, within ? "Within policy" : `Outside policy: ${failed.join(", ") || "see the checks"}`),
+        h("p", {}, "This is a pre-screen, not a decision. The loan officer decides, and may approve or decline either way."))),
+    applicantLine(app),
+    ...assessmentView(w.assessment, app.application),
+    w.accepted_problems.length ? h("div", { class: "banner warn", style: "margin-top:18px" },
+      h("span", { class: "icon", "aria-hidden": "true" }, "!"),
+      h("div", {}, h("strong", {}, "A reviewer accepted these problems"), h("ul", { class: "problems" }, w.accepted_problems.map((p) => h("li", {}, p))))) : null,
+    h("h3", {}, "Officer's decision"),
+    h("div", { class: "grid" }, field("Loan officer", officer), field("Reason", reason)),
+    h("div", { class: "actions" },
+      h("button", { class: "primary", type: "button", onclick: () => decide("approve") }, "Approve"),
+      h("button", { class: "danger", type: "button", onclick: () => decide("decline") }, "Decline")),
+    error,
+  );
+}
+
+function showDone(app) {
+  drawSteps("done", { reviewed: app.reviews.length > 0, skipReview: true });
+  const o = app.outcome || {};
+  const approved = o.decision === "approve";
+  const trail = [
+    ...app.reviews.map((r) => `Document review by ${r.reviewer}: ${r.action}. ${r.reason}` + (r.problems && r.problems.length ? ` (problems: ${r.problems.join(" ")})` : "")),
+    o.decision && `Decision by ${o.decided_by}: ${o.decision}. ${o.reason}`,
+  ].filter(Boolean);
+  show(
+    h("div", { class: `banner ${approved ? "pass" : "fail"}` },
+      h("span", { class: "icon", "aria-hidden": "true" }, approved ? "✓" : "✗"),
+      h("div", {}, h("strong", {}, `${approved ? "Approved" : "Declined"} by ${o.decided_by || "–"}`),
+        h("p", {}, o.reason || "", o.within_policy === false && approved ? " Approved although outside policy: the reason is on record." : ""))),
+    applicantLine(app),
+    app.assessment ? assessmentView(app.assessment, app.application) : h("p", { class: "small" }, "Declined at document review, so no assessment was made."),
+    h("h3", {}, "Audit trail"),
+    h("ol", { class: "trail" }, trail.map((line) => h("li", {}, line))),
+    h("div", { class: "actions" }, h("button", { class: "secondary", type: "button", onclick: () => showStart() }, "Start another application")),
+  );
+}
+
+function showFailed(app) {
+  drawSteps(null);
+  const error = h("div", { class: "error", role: "alert", hidden: true });
+  show(
+    h("div", { class: "banner fail" }, h("span", { class: "icon", "aria-hidden": "true" }, "✗"),
+      h("div", {}, h("strong", {}, "A step stopped with an error"),
+        h("p", {}, "Usually BankDoc AI or Ollama is not running. Every finished step is saved, so retrying carries on from the step that failed."))),
+    applicantLine(app),
+    h("div", { class: "actions" },
+      h("button", { class: "primary", type: "button", onclick: async () => {
+        try { await api(`/applications/${app.id}/retry`, { method: "POST" }); openApplication(app.id); }
+        catch (e) { error.hidden = false; error.textContent = e.message; }
+      } }, "Retry"),
+      h("button", { class: "secondary", type: "button", onclick: () => showStart() }, "Start another application")),
+    error,
+  );
+}
+
+function route() {
+  const id = location.hash.slice(1);
+  if (id) openApplication(id); else showStart();
+}
+window.addEventListener("popstate", route);
+route();
+</script>
+</body>
+</html>

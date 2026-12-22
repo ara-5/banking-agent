@@ -152,4 +152,4 @@ def test_summary_names_the_rules_that_fail(apply):
     application = apply(term_months="60", months_to_retirement="36")
     summary = application["waiting_for"]["summary"]
     assert summary[-1] == "The application is outside policy: Term."
-    assert any("73700.00 gross and 62434.50 net" in line for line in summary)
+    assert any("AED 73,700.00 gross and 62,434.50 net" in line for line in summary)

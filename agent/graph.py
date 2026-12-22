@@ -1,5 +1,6 @@
 """The agent: which step runs when, and where it stops for a person."""
 
+from decimal import Decimal
 from pathlib import Path
 from typing import Literal
 
@@ -113,10 +114,10 @@ def summarise(state: State) -> State:
     application, slip, _ = _load(state)
     assessment = state["assessment"]
     summary = [
-        f"{application.applicant_name} asks for {application.amount} "
+        f"{application.applicant_name} asks for AED {application.amount:,.2f} "
         f"over {application.term_months} months.",
-        f"The monthly payment would be {assessment['monthly_payment']}. "
-        f"Monthly pay is {slip.gross_pay} gross and {slip.net_pay} net.",
+        f"The monthly payment would be AED {Decimal(assessment['monthly_payment']):,.2f}. "
+        f"Monthly pay is AED {slip.gross_pay:,.2f} gross and {slip.net_pay:,.2f} net.",
         *assessment["reasons"],
         _verdict(assessment),
         *(f"A reviewer accepted this problem: {problem}" for problem in state["problems"]),
