@@ -116,12 +116,19 @@ def summarise(state: State) -> State:
         f"{application.applicant_name} asks for {application.amount} "
         f"over {application.term_months} months.",
         f"The monthly payment would be {assessment['monthly_payment']}. "
-        f"Net monthly pay is {slip.net_pay}.",
+        f"Monthly pay is {slip.gross_pay} gross and {slip.net_pay} net.",
         *assessment["reasons"],
-        f"The application is {'within' if assessment['within_policy'] else 'outside'} policy.",
+        _verdict(assessment),
         *(f"A reviewer accepted this problem: {problem}" for problem in state["problems"]),
     ]
     return {"summary": summary}
+
+
+def _verdict(assessment: dict) -> str:
+    failed = [check["rule"] for check in assessment.get("checks", []) if not check["passed"]]
+    if assessment["within_policy"]:
+        return "The application is within policy."
+    return "The application is outside policy" + (f": {', '.join(failed)}." if failed else ".")
 
 
 def officer_decision(state: State) -> State:

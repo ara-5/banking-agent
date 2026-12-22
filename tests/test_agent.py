@@ -30,7 +30,7 @@ def test_clean_application_waits_for_the_officer_then_finishes(apply, answer):
 
 
 def test_too_much_debt_is_outside_policy_but_a_person_still_decides(apply):
-    application = apply(existing_monthly_debt="20000")
+    application = apply(existing_monthly_debt="25000")  # 53.1% of gross pay
     assert application["waiting_for"]["kind"] == "decision"
     assert application["waiting_for"]["assessment"]["within_policy"] is False
     assert application["outcome"] is None
@@ -138,3 +138,18 @@ def test_bad_requests_are_refused(client):
     assert client.post("/applications", data=form, files=files * 5).status_code == 422
     unknown = "00000000-0000-0000-0000-000000000000"
     assert client.get(f"/applications/{unknown}").status_code == 404
+
+
+def test_zero_gross_pay_goes_to_review_and_cannot_be_accepted(apply, documents):
+    # The UAE limits divide by gross pay, so zero must never reach the assessment.
+    documents["payslip"]["data"]["gross_pay"] = "0.00"
+    application = apply()
+    assert "gross_pay" in problems(application)
+    assert application["waiting_for"]["can_accept"] is False
+
+
+def test_summary_names_the_rules_that_fail(apply):
+    application = apply(term_months="60", months_to_retirement="36")
+    summary = application["waiting_for"]["summary"]
+    assert summary[-1] == "The application is outside policy: Term."
+    assert any("73700.00 gross and 62434.50 net" in line for line in summary)

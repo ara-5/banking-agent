@@ -81,7 +81,7 @@ To fix a misread value, send only the fields that change. The documents are then
 
 ## Before real use
 
-- **The policy is an example**: 12% interest and at most 40% of net pay going to debt. Put your own rules in [agent/config.py](agent/config.py), and have your compliance team check them.
+- **The policy follows the UAE Central Bank's limits for personal loans** (at most 50% of salary to debt, 20 times salary, 48 months), but they were taken from public summaries, not the rulebook. See [POLICY.md](POLICY.md), and have your compliance team confirm them. The 12% interest rate is an example.
 - **There is no login.** Reviewer and officer names are whatever the caller types. Keep this on your own machine until you add one.
 - Uploads and saved applications stay in `data/`, unencrypted, and are never deleted automatically.
 - Income is confirmed by one payslip and one matching deposit. Existing debts are whatever the applicant declares.

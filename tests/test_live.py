@@ -8,7 +8,9 @@ from fastapi.testclient import TestClient
 from agent.config import settings
 from agent.main import app
 
-SAMPLES = Path(__file__).parents[2] / "document-intake" / "samples"
+# BankDoc AI next to this folder, under the name the README uses or its repository name.
+_NEXT_DOOR = [Path(__file__).parents[2] / name / "samples" for name in ("document-intake", "BankDoc-AI")]
+SAMPLES = next((path for path in _NEXT_DOOR if path.exists()), _NEXT_DOOR[0])
 
 pytestmark = [
     pytest.mark.live,

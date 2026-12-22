@@ -13,6 +13,7 @@ class Application(BaseModel):
     amount: Decimal = Field(gt=0, le=Decimal("1e9"), decimal_places=2)
     term_months: int = Field(ge=1, le=480)
     existing_monthly_debt: Decimal = Field(default=Decimal(0), ge=0, decimal_places=2)
+    months_to_retirement: int | None = Field(default=None, ge=0, le=600)
 
 
 # The parts of the BankDoc AI answer that this agent uses.
@@ -20,7 +21,7 @@ class Payslip(BaseModel):
     employer_name: str
     employee_name: str
     pay_date: date
-    gross_pay: Decimal
+    gross_pay: Decimal = Field(gt=0)
     total_deductions: Decimal
     net_pay: Decimal = Field(gt=0)
 
@@ -44,12 +45,20 @@ class BankStatement(BaseModel):
     transactions: list[Transaction]
 
 
+class PolicyCheck(BaseModel):
+    rule: str
+    passed: bool
+    detail: str
+    source: str
+
+
 class Assessment(BaseModel):
     monthly_payment: Decimal
     debt_ratio: Decimal
     lowest_balance: Decimal
     within_policy: bool
     reasons: list[str]
+    checks: list[PolicyCheck] = []  # absent in applications saved before the UAE policy
 
 
 class Corrections(BaseModel):

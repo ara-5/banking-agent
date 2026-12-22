@@ -5,7 +5,7 @@ from datetime import timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
 from agent.config import settings
-from agent.models import Application, Assessment, BankStatement, Payslip
+from agent.models import Application, Assessment, BankStatement, Payslip, PolicyCheck
 
 _CENT = Decimal("0.01")
 
@@ -60,21 +60,70 @@ def find_problems(application: Application, slip: Payslip, statement: BankStatem
     return problems
 
 
+_CBUAE = "UAE Central Bank, personal loans"
+
+
 def assess(application: Application, slip: Payslip, statement: BankStatement) -> Assessment:
+    """Apply each rule of the UAE policy (POLICY.md) and say which passed and why."""
     payment = monthly_payment(application.amount, application.term_months, settings.annual_rate)
-    ratio = (payment + application.existing_monthly_debt) / slip.net_pay
+    basis = settings.debt_ratio_income
+    income = slip.gross_pay if basis == "gross" else slip.net_pay
+    ratio = (payment + application.existing_monthly_debt) / income
     balances = [statement.opening_balance, *(t.balance for t in statement.transactions)]
     lowest = min(balances)
 
-    limit = settings.max_debt_ratio
-    reasons = [
-        f"Debt payments would take {ratio:.1%} of net pay; the limit is {limit:.1%}.",
-        f"The lowest balance in the statement period was {lowest}.",
+    retires = application.months_to_retirement
+    past_retirement = retires is not None and retires < application.term_months
+    limit = settings.retirement_debt_ratio if past_retirement else settings.max_debt_ratio
+    multiple = application.amount / slip.gross_pay
+    max_amount = settings.max_salary_multiple * slip.gross_pay
+    debts = "this loan" + (" and existing debts" if application.existing_monthly_debt else "")
+
+    checks = [
+        PolicyCheck(
+            rule="Debt burden",
+            passed=ratio <= limit,
+            detail=(
+                f"Payments on {debts} would take {ratio:.1%} of {basis} monthly pay; "
+                f"the limit is {(limit * 100).normalize():f}%"
+                + (" because the loan runs past retirement." if past_retirement else ".")
+            ),
+            source=(
+                f"{_CBUAE}: after retirement, deductions of at most 30% of income or pension"
+                if past_retirement
+                else f"{_CBUAE}: monthly deductions of at most half of salary and regular income"
+            ),
+        ),
+        PolicyCheck(
+            rule="Loan size",
+            passed=application.amount <= max_amount,
+            detail=(
+                f"The loan of {application.amount} is {multiple:.1f} times gross monthly pay; "
+                f"the most is {settings.max_salary_multiple.normalize():f} times, {max_amount:.2f}."
+            ),
+            source=f"{_CBUAE}: at most 20 times salary or total income",
+        ),
+        PolicyCheck(
+            rule="Term",
+            passed=application.term_months <= settings.max_term_months,
+            detail=(
+                f"The term is {application.term_months} months; "
+                f"the most is {settings.max_term_months}."
+            ),
+            source=f"{_CBUAE}: repayment period of at most 48 months",
+        ),
+        PolicyCheck(
+            rule="Account balance",
+            passed=lowest >= 0,
+            detail=f"The lowest balance in the statement period was {lowest}.",
+            source="Lender's own check, not a Central Bank rule",
+        ),
     ]
     return Assessment(
         monthly_payment=payment,
         debt_ratio=ratio.quantize(Decimal("0.0001")),
         lowest_balance=lowest,
-        within_policy=ratio <= limit and lowest >= 0,
-        reasons=reasons,
+        within_policy=all(check.passed for check in checks),
+        reasons=[check.detail for check in checks],
+        checks=checks,
     )

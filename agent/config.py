@@ -1,5 +1,6 @@
 from decimal import Decimal
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -16,9 +17,16 @@ class Settings(BaseSettings):
     max_files: int = 4
     max_upload_bytes: int = 10 * 1024 * 1024
 
-    # Example policy. Replace these with your lender's real rules.
-    annual_rate: Decimal = Decimal("0.12")
-    max_debt_ratio: Decimal = Decimal("0.40")
+    # UAE Central Bank limits for personal loans, with their sources in POLICY.md.
+    # A lender may set stricter limits, never looser ones. Have compliance confirm them.
+    max_debt_ratio: Decimal = Decimal("0.50")  # all loan and card payments / salary
+    retirement_debt_ratio: Decimal = Decimal("0.30")  # when the loan runs past retirement
+    debt_ratio_income: Literal["gross", "net"] = "gross"
+    max_salary_multiple: Decimal = Decimal("20")
+    max_term_months: int = 48
+
+    # The lender's own choices, not Central Bank rules.
+    annual_rate: Decimal = Decimal("0.12")  # example rate, charged on the reducing balance
     salary_window_days: int = 7
 
 

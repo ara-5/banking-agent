@@ -104,6 +104,7 @@ def create_application(
     term_months: Annotated[int, Form()],
     files: Annotated[list[UploadFile], File(description="A payslip and a bank statement")],
     existing_monthly_debt: Annotated[Decimal, Form()] = Decimal(0),
+    months_to_retirement: Annotated[int | None, Form()] = None,
 ) -> dict:
     try:
         application = Application(
@@ -111,6 +112,7 @@ def create_application(
             amount=amount,
             term_months=term_months,
             existing_monthly_debt=existing_monthly_debt,
+            months_to_retirement=months_to_retirement,
         )
     except ValidationError as exc:
         raise RequestValidationError(exc.errors(include_context=False)) from exc
