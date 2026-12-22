@@ -1,5 +1,7 @@
 # Demo video script (about 2 minutes)
 
+A narrated recording of this script is [video/demo.mp4](video/demo.mp4); [video/README.md](video/README.md) says how it was made and how to remake it.
+
 Record the screen at http://127.0.0.1:8001/ with BankDoc AI and Ollama running.
 **Run one sample application first** so the models are loaded; the first run after
 start-up is slow. Cut the waiting time while documents are read, and say on screen

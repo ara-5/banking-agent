@@ -97,7 +97,7 @@ uv run pytest -m live    # needs Ollama and BankDoc AI on port 8000
 
 ## Dubai AI Agents Championship
 
-Entered for Best Business AI Agent. The summary report is [SUBMISSION.md](SUBMISSION.md); the pitch deck is [deck/Loan_pre-screening_agent_pitch.pptx](deck/Loan_pre-screening_agent_pitch.pptx) (also as PDF), built by [deck/build_deck.js](deck/build_deck.js) from [PITCH.md](PITCH.md); the video plan is [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
+Entered for Best Business AI Agent. The summary report is [SUBMISSION.md](SUBMISSION.md); the pitch deck is [deck/Loan_pre-screening_agent_pitch.pptx](deck/Loan_pre-screening_agent_pitch.pptx) (also as PDF), built by [deck/build_deck.js](deck/build_deck.js) from [PITCH.md](PITCH.md); the demo video is [video/demo.mp4](video/demo.mp4) (how it was made: [video/README.md](video/README.md)), from the plan in [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
 
 ## License
 

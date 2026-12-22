@@ -1,0 +1,15 @@
+{
+ "01_start": "Before a lender in the UAE gives a personal loan, someone checks the payslip and the bank statement by hand. This agent does that checking, and it leaves the decision to a person.",
+ "02_upload": "A loan officer starts an application with two documents. The agent reads them here, on this machine. Nothing is sent to a cloud service.",
+ "03_reading": "It checks that both documents belong to the applicant, that the payslip adds up, that the statement balances, and that the salary really arrived.",
+ "04_checks": "Then it applies the UAE Central Bank's limits. Debt payments at most half of salary. A loan of at most twenty times salary. At most forty-eight months. Each line shows the numbers, and where the rule comes from.",
+ "05_approve": "The officer decides, and gives a reason. The agent never approves or declines on its own, and every step is on record.",
+ "06_tampered": {
+  "show": "Now the same applicant, but someone has raised the closing balance on the bank statement by AED 10,000.",
+  "say": "Now the same applicant, but someone has raised the closing balance on the bank statement by A-E-D ten thousand."
+ },
+ "07_review": "The numbers no longer add up, so the agent stops and asks a person. It does not guess, and it does not let the model invent a total that fits.",
+ "08_values": "The reviewer sees every value it read, and can correct a misread number, accept the problem on record, or decline.",
+ "09_decline": "Declined, with the reason kept.",
+ "10_close": "It has been tested on synthetic documents only. The next step is trials with real loan officers. The code is open, on GitHub."
+}
