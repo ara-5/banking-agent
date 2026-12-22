@@ -207,6 +207,7 @@ function render(app) {
 
 function showStart(errorText) {
   history.replaceState(null, "", location.pathname);
+  window.scrollTo(0, 0);  // "Start another application" is at the bottom of a long page
   drawSteps(null);
   const error = h("div", { class: "error", role: "alert", hidden: !errorText }, errorText || "");
   const sample = (statement, title, text) => h("button", {
