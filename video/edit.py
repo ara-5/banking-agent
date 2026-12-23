@@ -27,7 +27,7 @@ segments = [
     ("raw", E["decision_shown"] - 6, E["checks_shown"], "03_reading", shortened(E["decision_shown"] - E["click_clean"])),
     ("raw", E["checks_shown"], E["officer_form"], "04_checks", None),
     ("raw", E["officer_form"], E["click_another"], "05_approve", None),
-    ("raw", E["click_another"], E["click_tampered"] + 4.5, "06_tampered", None),
+    ("raw", E["click_another"], E["click_tampered"] + 4.8, "06_tampered", None),
     ("raw", E["review_shown"] - 3, E["values_shown"], "07_review", shortened(E["review_shown"] - E["click_tampered"])),
     ("raw", E["values_shown"], E["click_decline"], "08_values", None),
     ("raw", E["click_decline"], E["end"], ("09_decline", E["declined_shown"] + 0.4), None),

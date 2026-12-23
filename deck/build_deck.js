@@ -16,9 +16,9 @@ const APPLY_THEME_JS = process.env.APPLY_THEME_JS ||
 const { applyTheme } = require(APPLY_THEME_JS);
 
 // Rename the product here: it is used on the title slide, the closing slide and the file name.
-const PRODUCT = "Tadqeeq";
+const PRODUCT = "AraSure";
 const DESCRIPTOR = "Loan pre-screening agent";
-const OUT = path.join(__dirname, "Tadqeeq_pitch.pptx");
+const OUT = path.join(__dirname, "AraSure_pitch.pptx");
 const IMG = (name) => path.join(__dirname, "images", name);
 
 // The web screen's own colours, so the deck and the product look like one thing.
@@ -103,13 +103,13 @@ async function build() {
     const steps = [THEME.colors.accent1, THEME.colors.accent1, THEME.colors.accent5, THEME.colors.accent1, THEME.colors.accent5];
     steps.forEach((hex, i) => s.addShape(pres.ShapeType.ellipse, { objectName: `Motif ${i + 1}`, x: 0.7 + i * 0.42, y: 1.05, w: 0.24, h: 0.24, fill: { color: hex }, line: { color: hex } }));
     text(s, "Title", PRODUCT, { x: 0.7, y: 1.4, w: 8.6, h: 0.8, fontFace: THEME.headFontFace, fontSize: 46, bold: true, color: C.background1 });
-    text(s, "Descriptor", `${DESCRIPTOR}  ·  the name is Arabic for auditing, or checking closely`, { x: 0.7, y: 2.2, w: 8.6, h: 0.35, fontSize: 14, color: C.background2 });
+    text(s, "Descriptor", `${DESCRIPTOR}  ·  'ara' is Arabic for 'I see'; 'sure' as in assure`, { x: 0.7, y: 2.2, w: 8.6, h: 0.35, fontSize: 14, color: C.background2 });
     text(s, "Tagline", "It does the checking. A person does the deciding.", { x: 0.7, y: 2.6, w: 8.6, h: 0.55, fontSize: 24, italic: true, color: C.accent2 });
     text(s, "Summary", "Reads a payslip and a bank statement, checks them against each other and against the UAE Central Bank's limits, and stops for a loan officer.",
       { x: 0.7, y: 3.25, w: 7.4, h: 0.8, fontSize: 16, color: C.background2 });
     text(s, "Entrant", "Athira Anil Kumar", { x: 0.7, y: 4.3, w: 8, h: 0.4, fontSize: 18, bold: true, color: C.background1 });
     text(s, "Category", "Best Business AI Agent  |  Dubai AI Agents Championship", { x: 0.7, y: 4.75, w: 8, h: 0.35, fontSize: 14, color: C.accent6 });
-    s.addNotes("Say your name and one line about you. Then: 'Tadqeeq (say tad-KEEK) does the document checking behind every personal loan in the UAE, and leaves every decision to a person.' The dots are the agent's steps: teal is the agent, purple is a person.");
+    s.addNotes("Say your name and one line about you. Then: 'AraSure (say AH-ra-sure) does the document checking behind every personal loan in the UAE, and leaves every decision to a person.' The dots are the agent's steps: teal is the agent, purple is a person.");
   }
 
   // ---- 2. problem ----------------------------------------------------------------------

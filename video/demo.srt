@@ -1,111 +1,111 @@
 1
-00:00:03,350 --> 00:00:06,432
+00:00:03,350 --> 00:00:06,375
 Before a lender in the UAE gives a personal loan,
 
 2
-00:00:06,432 --> 00:00:10,000
+00:00:06,375 --> 00:00:09,877
 someone checks the payslip and the bank statement by hand.
 
 3
-00:00:10,000 --> 00:00:14,054
-Tadqeeq does that checking, and it leaves the decision to a person.
+00:00:09,877 --> 00:00:13,857
+AraSure does that checking, and it leaves the decision to a person.
 
 4
-00:00:15,520 --> 00:00:18,882
+00:00:15,600 --> 00:00:18,836
 A loan officer starts an application with two documents.
 
 5
-00:00:18,882 --> 00:00:21,562
+00:00:18,836 --> 00:00:21,414
 The agent reads them here, on this machine.
 
 6
-00:00:21,562 --> 00:00:23,821
+00:00:21,414 --> 00:00:23,588
 Nothing is sent to a cloud service.
 
 7
-00:00:25,020 --> 00:00:28,197
+00:00:25,100 --> 00:00:28,367
 It checks that both documents belong to the applicant,
 
 8
-00:00:28,197 --> 00:00:31,373
+00:00:28,367 --> 00:00:31,634
 that the payslip adds up, that the statement balances,
 
 9
-00:00:31,373 --> 00:00:33,577
+00:00:31,634 --> 00:00:33,900
 and that the salary really arrived.
 
 10
-00:00:35,570 --> 00:00:38,458
+00:00:35,620 --> 00:00:38,465
 Then it applies the UAE Central Bank's limits.
 
 11
-00:00:38,458 --> 00:00:40,866
+00:00:38,465 --> 00:00:40,836
 Debt payments at most half of salary.
 
 12
-00:00:40,866 --> 00:00:43,326
+00:00:40,836 --> 00:00:43,260
 A loan of at most twenty times salary.
 
 13
-00:00:43,326 --> 00:00:45,198
+00:00:43,260 --> 00:00:45,104
 At most forty-eight months.
 
 14
-00:00:45,198 --> 00:00:48,782
+00:00:45,104 --> 00:00:48,635
 Each line shows the numbers, and where the rule comes from.
 
 15
-00:00:53,740 --> 00:00:56,471
+00:00:54,070 --> 00:00:56,745
 The officer decides, and gives a reason.
 
 16
-00:00:56,471 --> 00:00:59,656
+00:00:56,745 --> 00:00:59,866
 The agent never approves or declines on its own,
 
 17
-00:00:59,656 --> 00:01:01,704
+00:00:59,866 --> 00:01:01,872
 and every step is on record.
 
 18
-00:01:10,160 --> 00:01:12,249
+00:01:09,820 --> 00:01:11,909
 Now the same applicant,
 
 19
-00:01:12,249 --> 00:01:18,113
+00:01:11,909 --> 00:01:17,773
 but someone has raised the closing balance on the bank statement by AED 10,000.
 
 20
-00:01:18,500 --> 00:01:22,503
+00:01:18,310 --> 00:01:22,409
 The numbers no longer add up, so the agent stops and asks a person.
 
 21
-00:01:22,503 --> 00:01:23,891
+00:01:22,409 --> 00:01:23,830
 It does not guess,
 
 22
-00:01:23,891 --> 00:01:27,254
+00:01:23,830 --> 00:01:27,273
 and it does not let the model invent a total that fits.
 
 23
-00:01:34,390 --> 00:01:39,070
+00:01:34,780 --> 00:01:39,424
 The reviewer sees every value it read, and can correct a misread number,
 
 24
-00:01:39,070 --> 00:01:41,936
+00:01:39,424 --> 00:01:42,268
 accept the problem on record, or decline.
 
 25
-00:01:54,740 --> 00:01:56,737
+00:01:56,470 --> 00:01:58,362
 Declined, with the reason kept.
 
 26
-00:02:00,440 --> 00:02:03,581
+00:02:02,170 --> 00:02:05,289
 It has been tested on synthetic documents only.
 
 27
-00:02:03,581 --> 00:02:06,778
+00:02:05,289 --> 00:02:08,465
 The next step is trials with real loan officers.
 
 28
-00:02:06,778 --> 00:02:08,834
+00:02:08,465 --> 00:02:10,506
 The code is open, on GitHub.

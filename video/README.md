@@ -1,13 +1,13 @@
 # Demo video
 
-[demo.mp4](demo.mp4) is the 2-minute demo of Tadqeeq for the championship entry: 1920 × 1080, narrated, with captions burned in. [demo.srt](demo.srt) has the same captions as a separate file, for upload sites.
+[demo.mp4](demo.mp4) is the 2-minute demo of AraSure for the championship entry: 1920 × 1080, narrated, with captions burned in. [demo.srt](demo.srt) has the same captions as a separate file, for upload sites.
 
 It is a real recording of the web screen, made by a headless browser while the agent, BankDoc AI and Ollama ran on a laptop. Two things were changed afterwards, and the video says so on screen:
 
-- **Waiting is cut.** Reading the documents took 2 min 13 s and 3 min 27 s in this recording (23 December 2026) (the screen recorder competes for the processor; without it, about 1 minute). A label shows the real time at each cut.
+- **Waiting is cut.** Reading the documents took 1 min 55 s and 2 min 14 s in this recording (23 December 2026) (the screen recorder competes for the processor; without it, about 1 minute). A label shows the real time at each cut.
 - **The voice is synthetic.** It is [Piper](https://github.com/OHF-Voice/piper1-gpl) with the `en_US-ljspeech-high` voice, which is public domain (dataset and model). Voices trained on research-only or non-commercial data, such as `lessac` and `ryan`, were not used.
 
-Each line was synthesised three times and the take Whisper (`small.en`) transcribed most accurately was kept, because Piper's output varies from run to run. The finished video was then transcribed and compared with [lines.json](lines.json): 96% of words matched. The differences are numbers written as digits, "payslip" spelt "paselip", and the product name, which Whisper does not know (it wrote "tadkeep"; the voice reads the respelling "Tad keek").
+Each line was synthesised three times and the take Whisper (`small.en`) transcribed most accurately was kept, because Piper's output varies from run to run. The finished video was then transcribed and compared with [lines.json](lines.json): 96% of words matched. The differences are numbers written as digits, "debt" heard as "deck" (it was heard correctly when that line was checked on its own), and the product name, which Whisper does not know (it wrote "our issuer").
 
 ## Making it again
 

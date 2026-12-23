@@ -1,9 +1,9 @@
-# Tadqeeq: submission summary
+# AraSure: submission summary
 
 **Entrant:** Athira Anil Kumar. **Category:** Best Business AI Agent. **Code:** this repository and
 [BankDoc AI](https://github.com/ara-5/BankDoc-AI), which reads the documents (both MIT licence).
 
-Tadqeeq is a loan pre-screening agent for UAE lenders. Its name, ‎تدقيق‎, is Arabic for auditing, or checking closely. The agent does the checking; a person does the deciding.
+AraSure is a loan pre-screening agent for UAE lenders. In its name, *ara* (‎أرى‎) is Arabic for "I see", and *sure* is as in assure: it looks closely at the documents so the lender can be sure. The agent does the checking; a person does the deciding.
 
 ## The problem
 

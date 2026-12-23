@@ -1,8 +1,5 @@
 {
- "01_start": {
-  "show": "Before a lender in the UAE gives a personal loan, someone checks the payslip and the bank statement by hand. Tadqeeq does that checking, and it leaves the decision to a person.",
-  "say": "Before a lender in the UAE gives a personal loan, someone checks the payslip and the bank statement by hand. Tad keek does that checking, and it leaves the decision to a person."
- },
+ "01_start": "Before a lender in the UAE gives a personal loan, someone checks the payslip and the bank statement by hand. AraSure does that checking, and it leaves the decision to a person.",
  "02_upload": "A loan officer starts an application with two documents. The agent reads them here, on this machine. Nothing is sent to a cloud service.",
  "03_reading": "It checks that both documents belong to the applicant, that the payslip adds up, that the statement balances, and that the salary really arrived.",
  "04_checks": "Then it applies the UAE Central Bank's limits. Debt payments at most half of salary. A loan of at most twenty times salary. At most forty-eight months. Each line shows the numbers, and where the rule comes from.",
