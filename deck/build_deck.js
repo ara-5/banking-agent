@@ -42,7 +42,7 @@ const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9"; // 10 x 5.625 in
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 pres.title = `${PRODUCT}: pitch`;
-pres.author = PRODUCT;
+pres.author = "Athira Anil Kumar";
 const C = pres.SchemeColor;
 
 // ---- layouts ---------------------------------------------------------------------------
@@ -105,6 +105,7 @@ async function build() {
     text(s, "Tagline", "It does the checking. A person does the deciding.", { x: 0.7, y: 2.5, w: 8.6, h: 0.6, fontSize: 24, italic: true, color: C.accent2 });
     text(s, "Summary", "Reads a payslip and a bank statement, checks them against each other and against the UAE Central Bank's limits, and stops for a loan officer.",
       { x: 0.7, y: 3.25, w: 7.4, h: 0.8, fontSize: 16, color: C.background2 });
+    text(s, "Entrant", "Athira Anil Kumar", { x: 0.7, y: 4.3, w: 8, h: 0.4, fontSize: 18, bold: true, color: C.background1 });
     text(s, "Category", "Best Business AI Agent  |  Dubai AI Agents Championship", { x: 0.7, y: 4.75, w: 8, h: 0.35, fontSize: 14, color: C.accent6 });
     s.addNotes("Say your name and one line about you. Then: 'This agent does the document checking behind every personal loan in the UAE, and leaves every decision to a person.' The dots are the agent's steps: teal is the agent, purple is a person.");
   }

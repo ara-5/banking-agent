@@ -1,6 +1,6 @@
 # Loan pre-screening agent: submission summary
 
-**Category:** Best Business AI Agent. **Code:** this repository and
+**Entrant:** Athira Anil Kumar. **Category:** Best Business AI Agent. **Code:** this repository and
 [BankDoc AI](https://github.com/ara-5/BankDoc-AI), which reads the documents (both MIT licence).
 
 ## The problem
