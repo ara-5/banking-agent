@@ -77,5 +77,9 @@ All on a laptop (12 CPU threads, a 4 GB GPU), with synthetic documents only.
 ## Next steps
 
 Sessions with two or three loan officers to measure time per application and what
-they trust; a test set of real (anonymised, consented) payslips and statements;
-Arabic documents; reading existing loan repayments off the statement.
+they trust (plan: [LOAN_OFFICER_STUDY.md](LOAN_OFFICER_STUDY.md)); a test set of real (anonymised, consented)
+payslips and statements; Arabic documents; reading existing loan repayments off the statement;
+accepting verified salary and bank data (FAHR links, open finance) as well as documents.
+
+How AraSure compares with document-fraud services, FAB's FAHR-linked loans and open finance:
+[COMPETITORS.md](COMPETITORS.md).

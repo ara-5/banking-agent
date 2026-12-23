@@ -101,6 +101,8 @@ uv run pytest -m live    # needs Ollama and BankDoc AI on port 8000
 
 Entered for Best Business AI Agent. The summary report is [SUBMISSION.md](SUBMISSION.md); the pitch deck is [deck/AraSure_pitch.pptx](deck/AraSure_pitch.pptx) (also as PDF), built by [deck/build_deck.js](deck/build_deck.js) from [PITCH.md](PITCH.md); the demo video is [video/demo.mp4](video/demo.mp4) (how it was made: [video/README.md](video/README.md)), from the plan in [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
 
+Alternatives and how AraSure differs: [COMPETITORS.md](COMPETITORS.md). For the pitch days: [STAGE.md](STAGE.md) (live-demo checklist and likely questions) and [LOAN_OFFICER_STUDY.md](LOAN_OFFICER_STUDY.md) (the plan for measuring time saved with real loan officers).
+
 ## License
 
 [MIT](LICENSE)
