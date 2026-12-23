@@ -1,4 +1,4 @@
-"""Record the demo walk-through of the banking agent's page, and log when each thing happens.
+"""Record the demo walk-through of AraSure's page, and log when each thing happens.
 
 Usage: python -I record.py OUT_DIR
 Writes OUT_DIR/raw.webm, OUT_DIR/events.json (seconds from the start of the video)

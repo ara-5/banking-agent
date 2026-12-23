@@ -105,7 +105,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         connection.close()
 
 
-app = FastAPI(title="Banking agent", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="AraSure", version="0.1.0", lifespan=lifespan)
 _PAGE = Path(__file__).parent / "static" / "index.html"
 
 
