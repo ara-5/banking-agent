@@ -9,7 +9,7 @@ that it was cut ("about one minute, shortened").
 
 | Time | On screen | Voice |
 |---|---|---|
-| 0:00 | Start screen | "Before a UAE lender gives a personal loan, someone checks the payslip and the bank statement by hand. This agent does that checking, and leaves the decision to a person." |
+| 0:00 | Start screen | "Before a UAE lender gives a personal loan, someone checks the payslip and the bank statement by hand. Tadqeeq does that checking, and leaves the decision to a person." |
 | 0:12 | Click **Try the sample application**. Step 1 lights up | "A loan officer uploads two documents. The agent reads them here, on this machine: nothing is sent to a cloud service." |
 | 0:25 | Reading finishes (cut). Step rail moves to the officer | "It checked that both documents belong to the applicant, that the payslip adds up, that the statement balances, and that the salary really arrived." |
 | 0:40 | Officer screen: the four checks | "Then it applies the UAE Central Bank's limits: debt payments at most half of salary, at most twenty times salary, at most forty-eight months. Each line shows the numbers and the source." |

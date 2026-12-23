@@ -5,7 +5,7 @@ Rule for every slide: one idea, one proof. **[TODO]** marks a claim with no evid
 fill it, or cut the claim. Screenshots of every screen can be taken from a sample run.
 
 ## 1. Title
-**[TODO: product name].** The loan pre-screening agent for UAE lenders: it reads the
+**Tadqeeq** (‎تدقيق‎, Arabic for auditing, or checking closely). The loan pre-screening agent for UAE lenders: it reads the
 payslip and the bank statement, checks them, and leaves the decision to a person.
 Your name, one line about you, the category.
 

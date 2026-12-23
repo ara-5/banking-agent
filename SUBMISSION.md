@@ -1,7 +1,9 @@
-# Loan pre-screening agent: submission summary
+# Tadqeeq: submission summary
 
 **Entrant:** Athira Anil Kumar. **Category:** Best Business AI Agent. **Code:** this repository and
 [BankDoc AI](https://github.com/ara-5/BankDoc-AI), which reads the documents (both MIT licence).
+
+Tadqeeq is a loan pre-screening agent for UAE lenders. Its name, ‎تدقيق‎, is Arabic for auditing, or checking closely. The agent does the checking; a person does the deciding.
 
 ## The problem
 

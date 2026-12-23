@@ -1,6 +1,8 @@
-# Banking agent
+# Tadqeeq
 
-A [LangGraph](https://langchain-ai.github.io/langgraph/) agent that pre-screens loan applications. It reads a payslip and a bank statement through [BankDoc AI](https://github.com/ara-5/BankDoc-AI), checks them against each other, works out whether the loan is affordable, and then stops. **A person always makes the decision.**
+**Tadqeeq** (‎تدقيق‎) is Arabic for auditing, or checking closely. The agent does the checking; a person does the deciding.
+
+It is a [LangGraph](https://langchain-ai.github.io/langgraph/) agent that pre-screens loan applications. It reads a payslip and a bank statement through [BankDoc AI](https://github.com/ara-5/BankDoc-AI), checks them against each other, works out whether the loan is affordable, and then stops. **A person always makes the decision.**
 
 ```mermaid
 graph TD
@@ -97,7 +99,7 @@ uv run pytest -m live    # needs Ollama and BankDoc AI on port 8000
 
 ## Dubai AI Agents Championship
 
-Entered for Best Business AI Agent. The summary report is [SUBMISSION.md](SUBMISSION.md); the pitch deck is [deck/Loan_pre-screening_agent_pitch.pptx](deck/Loan_pre-screening_agent_pitch.pptx) (also as PDF), built by [deck/build_deck.js](deck/build_deck.js) from [PITCH.md](PITCH.md); the demo video is [video/demo.mp4](video/demo.mp4) (how it was made: [video/README.md](video/README.md)), from the plan in [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
+Entered for Best Business AI Agent. The summary report is [SUBMISSION.md](SUBMISSION.md); the pitch deck is [deck/Tadqeeq_pitch.pptx](deck/Tadqeeq_pitch.pptx) (also as PDF), built by [deck/build_deck.js](deck/build_deck.js) from [PITCH.md](PITCH.md); the demo video is [video/demo.mp4](video/demo.mp4) (how it was made: [video/README.md](video/README.md)), from the plan in [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
 
 ## License
 
