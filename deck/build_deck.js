@@ -1,7 +1,7 @@
-// Builds the championship pitch deck from the evidence in ../SUBMISSION.md.
+// Builds the pitch deck from the evidence in ../SUMMARY.md.
 // Run: npm install, then node build_deck.js with NODE_PATH set to this folder's node_modules
 // (apply_theme.js needs it to find pptxgenjs), e.g. NODE_PATH=./node_modules node build_deck.js
-// Every figure on a slide must come from SUBMISSION.md. Claims that still need evidence
+// Every figure on a slide must come from SUMMARY.md. Claims that still need evidence
 // (an officer's account, time saved, pricing) are prompts in the speaker notes, not slide text.
 const path = require("path");
 const pptxgen = require("pptxgenjs");
@@ -107,8 +107,7 @@ async function build() {
     text(s, "Tagline", "It does the checking. A person does the deciding.", { x: 0.7, y: 2.6, w: 8.6, h: 0.55, fontSize: 24, italic: true, color: C.accent2 });
     text(s, "Summary", "Reads a payslip and a bank statement, checks them against each other and against the UAE Central Bank's limits, and stops for a loan officer.",
       { x: 0.7, y: 3.25, w: 7.4, h: 0.8, fontSize: 16, color: C.background2 });
-    text(s, "Entrant", "Athira Anil Kumar", { x: 0.7, y: 4.3, w: 8, h: 0.4, fontSize: 18, bold: true, color: C.background1 });
-    text(s, "Category", "Best Business AI Agent  |  Dubai AI Agents Championship", { x: 0.7, y: 4.75, w: 8, h: 0.35, fontSize: 14, color: C.accent6 });
+    text(s, "Author", "Athira Anil Kumar", { x: 0.7, y: 4.3, w: 8, h: 0.4, fontSize: 18, bold: true, color: C.background1 });
     s.addNotes("Say your name and one line about you. Then: 'AraSure (say AH-ra-sure) does the document checking behind every personal loan in the UAE, and leaves every decision to a person.' The dots are the agent's steps: teal is the agent, purple is a person.");
   }
 
@@ -237,7 +236,7 @@ async function build() {
     ], { x: 0.8, y: 3.3, w: 8.4, h: 0.85, fontSize: 15, valign: "middle" });
     text(s, "Footnote", "Synthetic documents: one payslip and one statement layout, in English. Laptop with a 4 GB GPU and Llama 3.2 3B. Time saved for loan officers has not been measured yet.",
       { x: 0.5, y: 4.45, w: 8.5, h: 0.5, fontSize: 11, color: C.accent6 });
-    s.addNotes("Every number here is in SUBMISSION.md. The first application after start-up took 4.5 minutes in one test, so warm the models before presenting. Add 'time per application with and without the agent' once 2-3 loan officers have tried it.");
+    s.addNotes("Every number here is in SUMMARY.md. The first application after start-up took 4.5 minutes in one test, so warm the models before presenting. Add 'time per application with and without the agent' once 2-3 loan officers have tried it.");
   }
 
   // ---- 8. limits -----------------------------------------------------------------------
@@ -259,7 +258,7 @@ async function build() {
       objectName: "Limits table", x: 0.5, y: 1.25, w: 9, colW: [4.5, 4.5], rowH: 0.52, fontSize: 15, valign: "middle",
       margin: [0, 0.15, 0, 0.15], border: { type: "solid", pt: 0.75, color: "DDE2EA" },
     });
-    s.addNotes("Say these before the judges ask. The tampering check catches numbers that do not add up; it does not detect a forgery whose numbers are consistent.");
+    s.addNotes("Say these before anyone asks. The tampering check catches numbers that do not add up; it does not detect a forgery whose numbers are consistent.");
   }
 
   // ---- 9. business model ---------------------------------------------------------------
@@ -289,15 +288,14 @@ async function build() {
   // ---- 10. roadmap ---------------------------------------------------------------------
   {
     const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Business" });
-    s.addText("Road to the final", { placeholder: "title" });
+    s.addText("Roadmap", { placeholder: "title" });
     const stops = [
-      ["January", ["Submit the prototype, deck and demo video"]],
-      ["February to March", ["Sessions with 2 to 3 loan officers", "Real anonymised documents", "Arabic documents"]],
-      ["April", ["Credit bureau check", "Existing loans read from the statement", "Login and access control"]],
-      ["May", ["Grand final: a live demo on stage"]],
+      ["First", ["Sessions with 2 to 3 loan officers"]],
+      ["Next", ["Real anonymised documents", "Arabic documents"]],
+      ["Then", ["Credit bureau check", "Existing loans read from the statement", "Login and access control"]],
     ];
-    const w = 2.25, y = 1.45;
-    s.addShape(pres.ShapeType.line, { objectName: "Timeline", x: 0.5 + 0.2, y: y + 0.2, w: w * 3, h: 0, line: { color: "C4CBD6", width: 2 } });
+    const w = 3, y = 1.45;
+    s.addShape(pres.ShapeType.line, { objectName: "Timeline", x: 0.5 + 0.2, y: y + 0.2, w: w * (stops.length - 1), h: 0, line: { color: "C4CBD6", width: 2 } });
     stops.forEach(([when, items], i) => {
       const x = 0.5 + i * w;
       const fill = i === stops.length - 1 ? C.accent2 : C.accent1;
@@ -306,7 +304,7 @@ async function build() {
       text(s, `Stop ${i + 1} items`, items.map((t, k) => ({ text: t, options: { bullet: { indent: 14 }, breakLine: k < items.length - 1 } })),
         { x, y: y + 1.0, w: w - 0.2, h: 1.9, fontSize: 14, color: C.accent6, valign: "top", paraSpaceAfter: 6 });
     });
-    s.addNotes("The championship timeline: submission in January, semi-final pitch in March, final in the first week of May.");
+    s.addNotes("Order of the next steps, not dates: the loan-officer sessions come first because they measure the time saved.");
   }
 
   // ---- 11. close -----------------------------------------------------------------------
@@ -316,7 +314,7 @@ async function build() {
     text(s, "Close line", "It does the checking, so a person can do the deciding.", { x: 0.7, y: 1.5, w: 8.6, h: 1.4, fontFace: THEME.headFontFace, fontSize: 36, bold: true, color: C.background1 });
     text(s, "Product", `${PRODUCT}  ·  ${DESCRIPTOR.toLowerCase()}`, { x: 0.7, y: 3.1, w: 8.6, h: 0.4, fontSize: 18, color: C.accent2 });
     text(s, "Links", "github.com/ara-5/banking-agent   ·   github.com/ara-5/BankDoc-AI", { x: 0.7, y: 3.6, w: 8.6, h: 0.4, fontSize: 14, color: C.background2 });
-    s.addNotes("Thank the judges. Invite them to try the tampered statement themselves.");
+    s.addNotes("Thank the audience. Invite them to try the tampered statement themselves.");
   }
 
   await pres.writeFile({ fileName: OUT });

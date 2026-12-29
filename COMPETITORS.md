@@ -15,7 +15,7 @@ What else a UAE lender could use instead of AraSure, checked in December 2026. E
 
 ## What this means for the pitch
 - **The risk:** verified data (FAHR links, open finance) may shrink the number of applications that arrive as
-  documents. Say so if asked; it is visible to any judge from the banking side.
+  documents. Say so if asked; it is visible to anyone from the banking side.
 - **The position:** AraSure is the checking step and the person in the loop, not the document. Today it reads
   documents because that is what most applications still bring; the same limits and audit trail apply to any source.
 - **What AraSure does not do** that these products claim to: image and metadata forensics, employer verification,

@@ -1,6 +1,6 @@
 # Demo video
 
-[demo.mp4](demo.mp4) is the 2-minute demo of AraSure for the championship entry: 1920 × 1080, narrated, with captions burned in. [demo.srt](demo.srt) has the same captions as a separate file, for upload sites.
+[demo.mp4](demo.mp4) is the 2-minute demo of AraSure: 1920 × 1080, narrated, with captions burned in. [demo.srt](demo.srt) has the same captions as a separate file, for upload sites.
 
 It is a real recording of the web screen, made by a headless browser while the agent, BankDoc AI and Ollama ran on a laptop. Two things were changed afterwards, and the video says so on screen:
 

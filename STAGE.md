@@ -1,8 +1,7 @@
-# Stage-day checklist
+# Live-demo checklist
 
-For the semi-final pitch (March 2027) and the Grand Final (first week of May 2027), where finalists
-"must present a fully functional, working AI Agent on stage". Written for a solo presenter. Rehearse it twice; the
-second run is the one that finds the problems.
+For showing the working agent live to an audience. Written for a solo presenter. Rehearse it twice; the second run is
+the one that finds the problems.
 
 AraSure runs entirely on the laptop: BankDoc AI, Ollama and the agent need no internet once the model is pulled, so
 the venue Wi-Fi cannot break the demo.
@@ -42,7 +41,7 @@ the venue Wi-Fi cannot break the demo.
 | Reading takes more than 3 minutes | The model was not warm. Talk through slides 3 and 6 while it finishes; it does finish. |
 | Port already in use | `netstat -ano \| findstr :8001` and close that process, or run the agent with `--port 8002`. |
 | Everything is down | Play `video/demo.mp4` and talk over it. Say plainly that it is a recording. |
-| A judge wants to upload their own document | Only synthetic documents: say why (it is a real person's financial data). Offer the API page at http://127.0.0.1:8001/docs instead. |
+| Someone wants to upload their own document | Only synthetic documents: say why (it is a real person's financial data). Offer the API page at http://127.0.0.1:8001/docs instead. |
 
 ## Questions to be ready for
 - *How is this different from Ocrolus or Inscribe?* They are document-fraud services for lenders, sold mainly in

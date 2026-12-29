@@ -1,7 +1,7 @@
 {
   "name": "loan-agent-deck",
   "private": true,
-  "description": "Builds the championship pitch deck. Run: npm install, then node build_deck.js",
+  "description": "Builds the pitch deck. Run: npm install, then node build_deck.js",
   "dependencies": {
     "pptxgenjs": "^4.0.1",
     "react": "^19.3.1",

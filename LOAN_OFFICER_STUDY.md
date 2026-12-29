@@ -1,6 +1,6 @@
 # Loan-officer sessions: does AraSure save time, and would they trust it?
 
-The submission says "No time saving has been measured, because no loan officer has used it yet." These sessions are
+The project summary says "No time saving has been measured, because no loan officer has used it yet." These sessions are
 how to measure it. Two or three people is enough for a first round; say in any write-up that it was a small, early
 test.
 
@@ -21,7 +21,7 @@ sign-off. That is a later, separate step.
 
 ## Message to send (edit the brackets)
 > Hi [name], I'm building AraSure, an AI agent that pre-screens UAE personal-loan documents (payslip and bank
-> statement) and then stops for a loan officer to decide. It is an entry in the Dubai AI Agents Championship.
+> statement) and then stops for a loan officer to decide.
 > Could I have 30 minutes of your time, in person or by video call? You would check one made-up application by hand
 > and one with the tool, and tell me what you think. No real customer data is involved, and I will not name you or
 > your employer without asking. Thank you, [your name]
@@ -63,6 +63,6 @@ times; a second sample set would fix it.
 
 ## Reporting honestly
 - Report each person's times and answers, not only an average. With three people, say "pattern", not "proof".
-- If someone found a problem, put it in the README's limits and fix it before the semi-final.
-- Do not invent or simulate participants. If none take part before submission, keep "No time saving has been
+- If someone found a problem, put it in the README's limits and fix it before the next demo.
+- Do not invent or simulate participants. If none take part, keep "No time saving has been
   measured" in the summary.

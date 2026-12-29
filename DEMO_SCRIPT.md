@@ -25,4 +25,4 @@ that it was cut ("about one minute, shortened").
 - [ ] `uv run pytest` passes in both repositories.
 - [ ] Browser zoom at 110 to 125%, window about 1280 wide, notifications off.
 - [ ] Do not show real names or documents. The samples are synthetic.
-- [ ] Say what was cut. Judges will try it live.
+- [ ] Say what was cut. People will try it live.

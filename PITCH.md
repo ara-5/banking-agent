@@ -1,13 +1,12 @@
 # Pitch deck content (draft)
 
-Category: Best Business AI Agent. Judges: an independent jury, investors and industry experts.
 Rule for every slide: one idea, one proof. **[TODO]** marks a claim with no evidence yet:
 fill it, or cut the claim. Screenshots of every screen can be taken from a sample run.
 
 ## 1. Title
 **AraSure** (*ara*, ‎أرى‎, is Arabic for "I see"; *sure* as in assure). The loan pre-screening agent for UAE lenders: it reads the
 payslip and the bank statement, checks them, and leaves the decision to a person.
-Your name, one line about you, the category.
+Your name and one line about you.
 
 ## 2. The problem
 A loan officer checks two documents for every personal loan application: are they the
@@ -32,24 +31,24 @@ The clean sample to an approval, then the tampered statement stopped for review.
 - **UAE limits with sources** on every check (POLICY.md).
 
 ## 6. Evidence
-Use the table in SUBMISSION.md, "What was measured". Say "synthetic documents" on the slide.
+Use the table in SUMMARY.md, "What was measured". Say "synthetic documents" on the slide.
 **[TODO: time per application with and without the agent, from 2-3 loan officers.]**
 
 ## 7. What it does not do yet
 Synthetic documents only, English only, declared debts (no credit bureau check),
-limits to be confirmed by compliance, no login. Say it before the judges ask.
+limits to be confirmed by compliance, no login. Say it before anyone asks.
 
 ## 8. Business model
 **[TODO: from conversations with lenders. Candidates to test, not claims: a licence
 per lender installed on its own servers, or a price per application screened. Do not
 show unit economics you have not checked.]**
 
-## 9. Roadmap to the final
+## 9. Roadmap
 | When | What |
 |---|---|
-| January | Submit the prototype, this deck and the demo video |
-| February to March | Sessions with loan officers; real anonymised documents; Arabic documents |
-| April to May | Credit bureau check, reading existing loans from the statement, a login |
+| First | Sessions with loan officers |
+| Next | Real anonymised documents; Arabic documents |
+| Then | Credit bureau check, reading existing loans from the statement, a login |
 
 ## 10. Close
 "An agent that does the checking, so a person can do the deciding." Repository link.
